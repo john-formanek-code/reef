@@ -1,0 +1,10 @@
+{
+  "buildCommand": "node build.mjs",
+  "outputDirectory": "dist",
+  "trailingSlash": true,
+  "redirects": [
+    { "source": "/:section(ventures|projects)/:legacy(rangeclick|range-click|arcliquid)/", "destination": "/ventures/arc-liquid/", "permanent": true },
+    { "source": "/:legacy(rangeclick|range-click|arcliquid)/", "destination": "/ventures/arc-liquid/", "permanent": true },
+    { "source": "/about/", "destination": "/cv/", "permanent": true }
+  ]
+}

@@ -84,7 +84,6 @@ main:focus{outline:none}
 
 /* writing */
 .page-writing{justify-content:center;align-items:center}
-.soon{margin:0;font-size:14px;font-weight:inherit;opacity:.7}
 
 .mhead{display:none}
 @media (max-width:1023px){
@@ -165,3 +164,65 @@ html.octo-grabbing,html.octo-grabbing *{cursor:grabbing!important;user-select:no
   .cv-skill{grid-template-columns:1fr}
   .cv{gap:36px}
 }
+
+/* A frontispiece and a marginal index for the school. */
+.school,.record,.cv{pointer-events:auto}
+.school,.record{width:100%;max-width:48rem;font-size:14px;line-height:1.75;--rule:color-mix(in srgb,var(--fg) 25%,transparent)}
+.school h1,.record h1,.record h2,.stack span{margin:0;font:inherit;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.school h1,.record h1{border-bottom:1px solid var(--rule);padding-bottom:12px}
+.school img{display:block;width:clamp(110px,17vh,180px);height:auto;margin:2vh auto 0}
+.dark .school img{filter:invert(1)}
+.school h2{margin:0;text-align:center;font:normal min(9vw,108px)/1.1 Georgia,serif;letter-spacing:-.055em}
+.school p{max-width:53ch;margin:26px auto 42px;text-align:center}
+.stack{display:flex;justify-content:space-between;align-items:baseline;gap:14px;border-block:1px solid var(--rule);padding:16px 0}
+.stack ul{list-style:none;padding:0;margin:0;font-size:13px;width:min(100%,25rem)}
+.stack li{border-bottom:1px dotted var(--rule);padding:4px 0}
+.stack li:nth-child(2){padding-left:12%}
+.stack li:last-child{padding-left:24%;border:none}
+.school a{display:block;width:fit-content;margin:24px auto 0}
+.school a,.record a{text-underline-offset:5px}
+.record h2{margin-top:42px}
+.record p{max-width:68ch}
+.record .magnitude{font-size:clamp(52px,10vw,128px);line-height:1;letter-spacing:-.085em;margin:28px 0 18px}
+.magnitude span{display:inline-block;font-size:clamp(14px,2vw,24px);letter-spacing:-.04em}
+.tide{display:flex;align-items:center;height:56px;gap:0.65%;color:#13776e}
+.dark .tide{color:#70cebc}
+.tide i{width:1.55%;background:currentColor}
+.record dl{margin:32px 0}
+.record dl div{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--rule)}
+.record dd{margin:0;text-align:right;font-weight:600}
+.record summary{cursor:pointer;text-underline-offset:5px;text-decoration:underline}
+.record details,.tide+p{font-size:12px}
+.nav a:not(:hover):not([aria-current]),.mhead-panel a:not([aria-current]),.kicker,.cv-d,.cv-r,.cv-sec h2,.facts li span:first-child,.cap-year,.prose .fine{opacity:.7}
+body.calm .nav{position:absolute}
+.mhead-panel{max-height:calc(100dvh - 86px);overflow:auto}
+@media(max-width:720px){
+  .stack{flex-direction:column}
+  .school h2{font-size:14vw}
+  .school p{margin:18px auto 28px}
+  .record{font-size:13px}
+  .cv-item{column-gap:8px}
+}
+@media(prefers-reduced-motion:reduce){.page.in{animation:none}}
+
+@page{size:A4;margin:16mm}
+@media print{
+  html.dark,html{--fg:#191817;--bg:white}
+  body>*:not(main),.dl,.l-head .kicker{display:none!important}
+  .page[data-page="/cv"],.cv{display:block;padding:0;min-height:0;animation:none}
+  .l-head h1{font-size:30px;font-weight:600}
+  .l-sub{max-width:none;margin-bottom:26px}
+  .cv-sec{margin:0 0 16px}
+  .cv-sec:nth-child(3){break-before:page}
+  .cv-sec h2{font-size:12px;font-weight:600}
+  .cv-item{padding:9px 0;break-inside:avoid}
+  .cv,.cv-r,.cv-d,.cv-skill,.chips span,.cv-langs{font-size:12px;line-height:1.4}
+  .cv-p{max-width:none;margin-top:3px}
+  .cv-t{font-weight:600}
+  .cv-skill,.cv-langs,.cv-contact{padding:6px 0}
+  .chips span{padding:1px 5px}
+  .cv *,.l-sub{opacity:1!important}
+}
+
+@media screen{.print-site{display:none}}
+@media print{.print-site{float:right;font-size:12px;margin-top:12px}}

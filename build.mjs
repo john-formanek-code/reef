@@ -1,0 +1,50 @@
+// Publish only the public assets and a preselected copy of the shell for each URL.
+import { readFileSync, writeFileSync, mkdirSync, cpSync } from "node:fs";
+
+const html = readFileSync("index.html", "utf8");
+const origin = new URL(html.match(/rel="canonical" href="([^"]+)"/)[1]).origin;
+const descriptions = {
+  "/": html.match(/name="description" content="([^"]+)"/)[1],
+  "/ventures": JSON.parse(html.split('application/ld+json">')[1].split("</script>")[0]).worksFor.map(o => o.name).join(" · "),
+  "/projects": "Selected software projects in machine learning, markets, games, cryptography and infrastructure.",
+  "/writing": "Supranthropy and its Philosophy Stack. Explore Jan Formánek’s philosophical work.",
+  "/gallery": "Interactive octopus studies drawn live in ASCII.",
+  "/bragging": "Engineering projects and historical, unverified AI usage estimates from Jan Formánek.",
+  "/cv": "Jan Formánek’s experience in founding ventures, research, engineering and defensive security.",
+  "404": "Page not found."
+};
+const titles = { "/": "", "/gallery": "Gallery", "/cv": "CV", "404": "Lost at sea" };
+const urls = [];
+mkdirSync("dist", { recursive: true });
+for (const file of ["assets", "favicon.svg", "apple-touch-icon.png", "favicon-32.png", "og.png", "Jan_Formanek_CV.pdf"]) {
+  cpSync(file, "dist/" + file, { recursive: true });
+}
+const sections = Array.from(html.matchAll(/<section [^>]*data-page="([^"]+)"[^>]*>[\s\S]*?<\/section>/g));
+for (const [section, path] of sections) {
+  descriptions[path] ??= section.match(/<p>(.*?)<\/p>/)[1];
+}
+const shell = html.replace(/data-page="([^"]+)"/g, (attr, key) =>
+  attr + ' data-description="' + descriptions[key].replaceAll('"', "&quot;") + '"');
+for (const [section, path] of sections) {
+  const name = titles[path] ?? section.match(/<h1[^>]*>(.*?)<\/h1>/)[1];
+  const title = name ? name + " · Jan Formánek" : "Jan Formánek";
+  const description = descriptions[path];
+  const url = origin + (path === "/" ? "/" : path + "/");
+  const page = shell
+    .replace(/(<section [^>]*data-page="([^"]+)"[^>]*?)(?: hidden)?>/g,
+      (_, tag, route) => tag + (route === path ? ">" : " hidden>"))
+    .replace(/<title>.*?<\/title>/, "<title>" + title + "</title>")
+    .replace(/((?:og|twitter):title" content=")[^"]+/g, "$1" + title)
+    .replace(/((?:name|property)="(?:og:|twitter:)?description" content=")[^"]+/g, (_, prefix) => prefix + description)
+    .replace(/.*(?:rel="canonical"|property="og:url").*/g, line =>
+      path === "404" ? "" : line.replace(origin + "/", url));
+  if (path === "404") {
+    writeFileSync("dist/404.html", page.replace("<head>", '<head>\n<meta name="robots" content="noindex">'));
+  } else {
+    mkdirSync("dist" + path, { recursive: true });
+    writeFileSync("dist" + path + "/index.html", page);
+    urls.push("  <url><loc>" + url + "</loc></url>");
+  }
+}
+writeFileSync("dist/sitemap.xml", '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls.join("\n") + "\n</urlset>\n");
+writeFileSync("dist/robots.txt", "User-agent: *\nAllow: /\nSitemap: " + origin + "/sitemap.xml\n");

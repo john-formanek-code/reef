@@ -12,11 +12,21 @@
   }));
   paintToggles();
 
+  // One mark per ten billion tokens. The final mark is fractional.
+  const tide = document.querySelector(".tide");
+  const units = parseFloat(document.querySelector(".magnitude").textContent) / 10;
+  for (let i = 0; i < units; i++) {
+    const mark = document.createElement("i");
+    mark.style.height = (55 + 35 * Math.sin(i / 3) + 10 * Math.cos(i)) + "%";
+    mark.style.opacity = Math.min(1, units - i);
+    tide.append(mark);
+  }
+
   // mobile menu
   const mh = document.querySelector(".mhead"), mb = document.querySelector(".mhead-menu");
   mb.addEventListener("click", () => { mh.classList.toggle("open"); mb.setAttribute("aria-expanded", mh.classList.contains("open")); });
   mh.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => mh.classList.remove("open")));
-  addEventListener("hashchange", () => { mh.classList.remove("open"); mb.setAttribute("aria-expanded", "false"); });
+
 
   // counter
   const cK = document.querySelector(".c-octo"), cP = document.querySelector(".c-food");
@@ -48,6 +58,7 @@
     "/gallery": { count: 0, dim: 0.4, zone: "top", feed: false },
     "/projects": { count: 0, dim: 0.4, zone: "top", feed: false },
     "/cv": { count: 1, dim: 0.35, zone: "top", feed: false },
+    "/bragging": { count: 1, dim: 0.35, zone: "top", feed: false },
     "/writing": { count: 1, dim: 0.45, zone: "top", feed: false },
         "404": { count: 1, dim: 1, zone: "center", skins: ["coral"], feed: true },
   };
@@ -59,12 +70,20 @@
     });
   }
   function route() {
-    let path = location.hash.replace(/^#/, "") || "/";
-    if (path === "/about") { location.replace("#/cv"); return; }
-    if (path.length > 1) path = path.replace(/\/$/, "");
-    if (window.JF_404 && !location.hash) path = "404";
-    let page = document.querySelector(`.page[data-page="${CSS.escape(path)}"]`);
-    if (!page) { page = document.querySelector('.page[data-page="404"]'); path = "404"; }
+    mh.classList.remove("open");
+    mb.setAttribute("aria-expanded", "false");
+    const legacy = location.hash.startsWith("#/");
+    let path = (legacy ? location.hash.slice(1) : location.pathname).replace(/\/index\.html$|\/$/, "") || "/";
+    if (path === "/about") path = "/cv";
+    if (/^\/(?:ventures\/|projects\/)?(?:range-?click|arcliquid)$/i.test(path)) path = "/ventures/arc-liquid";
+    if (path === "/ventures/cease") path = "/ventures/cease-labs";
+    const page = Array.from(document.querySelectorAll(".page")).find(p => p.dataset.page === path)
+      || document.querySelector('.page[data-page="404"]');
+    path = page.dataset.page;
+    const canonical = path === "/" ? "/" : path + "/";
+    if (path !== "404" && (legacy || location.pathname !== canonical)) {
+      history.replaceState(null, "", canonical + location.search);
+    }
     document.querySelectorAll(".page").forEach((p) => (p.hidden = p !== page));
     page.classList.remove("in"); void page.offsetWidth; page.classList.add("in");
     const top = "/" + (path.split("/")[1] || "");
@@ -74,9 +93,21 @@
     const r = ROUTES[path] || (page.dataset.skin ? { count: 1, dim: mob() ? 0.45 : 0.6, zone: "top", skins: [page.dataset.skin], feed: false } : ROUTES["404"]);
     if (!("skins" in r)) r.skins = undefined;
     if (window.jfReef) window.jfReef.configure(r); else window.jfReef = Reef(document.getElementById("reef"), Object.assign({ onCount }, r));
-    const h = page.querySelector("h1");
-    const T = { "/ventures": "Ventures", "/gallery": "Gallery", "/writing": "Writing", "/projects": "Projects", "/cv": "CV" };
-    document.title = path === "/" ? "Jan Formánek" : path === "404" ? "Lost at sea · Jan Formánek" : (T[path] || (h ? h.textContent : top.slice(1))) + " · Jan Formánek";
+    const titles = { "/gallery": "Gallery", "/cv": "CV", "404": "Lost at sea" };
+    const title = titles[path] || page.querySelector("h1").textContent;
+    document.title = path === "/" ? "Jan Formánek" : title + " · Jan Formánek";
+    for (const tag of document.querySelectorAll('meta[property="og:title"],meta[name="twitter:title"]')) {
+      tag.content = document.title;
+    }
+    if (page.dataset.description) {
+      for (const tag of document.querySelectorAll('meta[name="description"],meta[property="og:description"],meta[name="twitter:description"]')) {
+        tag.content = page.dataset.description;
+      }
+    }
+    for (const tag of document.querySelectorAll('link[rel="canonical"],meta[property="og:url"]')) {
+      const field = tag.tagName === "LINK" ? "href" : "content";
+      tag[field] = new URL(canonical, tag[field]).href;
+    }
     wakeMinis(page);
     const tw = page.querySelector(".tw");
     if (tw && !tw.dataset.done) { tw.dataset.done = 1; typewriter(tw); }
@@ -142,7 +173,16 @@
     row.addEventListener("focusin", (e) => { const li = e.target.closest("li"); if (li) go(snapX(cards().indexOf(li))); });
   });
   document.querySelector(".skip").addEventListener("click", (e) => { e.preventDefault(); const m = document.getElementById("main"); m.focus(); const f = m.querySelector(".page:not([hidden]) a"); if (f) f.focus(); });
-  addEventListener("hashchange", route);
+  document.addEventListener("click", e => {
+    const link = e.target.closest('a[href^="/"]');
+    if (!link || document.querySelector('meta[name="robots"][content="noindex"]') || link.hasAttribute("download") || link.origin !== location.origin ||
+        e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    if (link.href !== location.href) history.pushState(null, "", link.href);
+    route();
+  });
+  addEventListener("popstate", route);
+  addEventListener("hashchange", () => { if (location.hash.startsWith("#/")) route(); });
 
   const start = () => route();
   (document.fonts && document.fonts.load) ? document.fonts.load('600 12px "Geist Mono"').then(start, start) : start();
