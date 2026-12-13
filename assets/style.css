@@ -165,22 +165,16 @@ html.octo-grabbing,html.octo-grabbing *{cursor:grabbing!important;user-select:no
   .cv{gap:36px}
 }
 
-/* A frontispiece and a marginal index for the school. */
+/* Writing and Bragging */
 .school,.record,.cv{pointer-events:auto}
 .school,.record{width:100%;max-width:48rem;font-size:14px;line-height:1.75;--rule:color-mix(in srgb,var(--fg) 25%,transparent)}
-.school h1,.record h1,.record h2,.stack span{margin:0;font:inherit;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
-.school h1,.record h1{border-bottom:1px solid var(--rule);padding-bottom:12px}
-.school img{display:block;width:clamp(110px,17vh,180px);height:auto;margin:2vh auto 0}
+.record h1,.record h2{margin:0;font:inherit;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.record h1{border-bottom:1px solid var(--rule);padding-bottom:12px}
+.school img{display:block;width:clamp(110px,17vh,180px);height:auto;margin:0 auto}
 .dark .school img{filter:invert(1)}
-.school h2{margin:0;text-align:center;font:normal min(9vw,108px)/1.1 Georgia,serif;letter-spacing:-.055em}
-.school p{max-width:53ch;margin:26px auto 42px;text-align:center}
-.stack{display:flex;justify-content:space-between;align-items:baseline;gap:14px;border-block:1px solid var(--rule);padding:16px 0}
-.stack ul{list-style:none;padding:0;margin:0;font-size:13px;width:min(100%,25rem)}
-.stack li{border-bottom:1px dotted var(--rule);padding:4px 0}
-.stack li:nth-child(2){padding-left:12%}
-.stack li:last-child{padding-left:24%;border:none}
-.school a{display:block;width:fit-content;margin:24px auto 0}
-.school a{text-underline-offset:5px}
+.school h1{margin:0;text-align:center;font:normal min(9vw,108px)/1.1 Georgia,serif;letter-spacing:-.055em}
+.school p{max-width:53ch;margin:26px auto 32px;text-align:center}
+.school a{display:block;width:fit-content;margin:0 auto;text-underline-offset:5px}
 .record h2{margin-top:42px}
 .record .usage{margin:36px 0 28px}
 .record .magnitude{display:block;font-size:clamp(52px,10vw,128px);line-height:1;letter-spacing:-.085em;margin:28px 0 18px}
@@ -195,8 +189,7 @@ html.octo-grabbing,html.octo-grabbing *{cursor:grabbing!important;user-select:no
 body.calm .nav{position:absolute}
 .mhead-panel{max-height:calc(100dvh - 86px);overflow:auto}
 @media(max-width:720px){
-  .stack{flex-direction:column}
-  .school h2{font-size:14vw}
+  .school h1{font-size:14vw}
   .school p{margin:18px auto 28px}
   .record{font-size:13px}
   .cv-item{column-gap:8px}

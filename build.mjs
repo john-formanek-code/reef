@@ -7,13 +7,13 @@ const descriptions = {
   "/": html.match(/name="description" content="([^"]+)"/)[1],
   "/ventures": JSON.parse(html.split('application/ld+json">')[1].split("</script>")[0]).worksFor.map(o => o.name).join(" · "),
   "/projects": "Selected software projects in machine learning, markets, games, cryptography and infrastructure.",
-  "/writing": "Supranthropy and its Philosophy Stack. Explore Jan Formánek’s philosophical work.",
+  "/writing": "Explore Supranthropy, the philosophical school founded by Jan Formánek.",
   "/gallery": "Interactive octopus studies drawn live in ASCII.",
   "/bragging": "My last estimate of AI usage across my ventures, including token volume, equivalent API value and environmental footprint.",
   "/cv": "Jan Formánek’s experience in founding ventures, research, engineering and defensive security.",
   "404": "Page not found."
 };
-const titles = { "/": "", "/gallery": "Gallery", "/cv": "CV", "404": "Lost at sea" };
+const titles = { "/": "", "/gallery": "Gallery", "/writing": "Writing", "/cv": "CV", "404": "Lost at sea" };
 const urls = [];
 mkdirSync("dist", { recursive: true });
 for (const file of ["assets", "favicon.svg", "apple-touch-icon.png", "favicon-32.png", "og.png", "Jan_Formanek_CV.pdf"]) {

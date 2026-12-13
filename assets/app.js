@@ -93,7 +93,7 @@
     const r = ROUTES[path] || (page.dataset.skin ? { count: 1, dim: mob() ? 0.45 : 0.6, zone: "top", skins: [page.dataset.skin], feed: false } : ROUTES["404"]);
     if (!("skins" in r)) r.skins = undefined;
     if (window.jfReef) window.jfReef.configure(r); else window.jfReef = Reef(document.getElementById("reef"), Object.assign({ onCount }, r));
-    const titles = { "/gallery": "Gallery", "/cv": "CV", "404": "Lost at sea" };
+    const titles = { "/gallery": "Gallery", "/writing": "Writing", "/cv": "CV", "404": "Lost at sea" };
     const title = titles[path] || page.querySelector("h1").textContent;
     document.title = path === "/" ? "Jan Formánek" : title + " · Jan Formánek";
     for (const tag of document.querySelectorAll('meta[property="og:title"],meta[name="twitter:title"]')) {
