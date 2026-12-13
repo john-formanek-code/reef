@@ -9,7 +9,7 @@ const descriptions = {
   "/projects": "Selected software projects in machine learning, markets, games, cryptography and infrastructure.",
   "/writing": "Supranthropy and its Philosophy Stack. Explore Jan Formánek’s philosophical work.",
   "/gallery": "Interactive octopus studies drawn live in ASCII.",
-  "/bragging": "Engineering projects and historical, unverified AI usage estimates from Jan Formánek.",
+  "/bragging": "My last estimate of AI usage across my ventures, including token volume, equivalent API value and environmental footprint.",
   "/cv": "Jan Formánek’s experience in founding ventures, research, engineering and defensive security.",
   "404": "Page not found."
 };

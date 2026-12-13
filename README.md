@@ -26,14 +26,14 @@ The router keeps the reef alive between pages. It supports browser history and o
 | `/projects/` | OpenEdge, AI Snake Lab, Poker Lab, csCookbook, RSA-SHA and Starbase |
 | `/gallery/` | Live ASCII studies |
 | `/writing/` | A gateway to [Supranthropy](https://www.supranthropy.org/) with its official symbol and the Philosophy Stack |
-| `/bragging/` | Engineering output and historical usage estimates |
+| `/bragging/` | Estimated AI usage across accounts and ventures |
 | `/cv/` | Online CV and two-page PDF |
 
 ## Sources and review
 
 - The founder supplied the portfolio and public CEASE Labs program descriptions. Keep NULL, Watchdog and 404 under CEASE Labs. Its start date is unspecified. Arc Liquid’s production availability is unconfirmed.
 - The [Supranthropy school](https://www.supranthropy.org/) supplies the three pillars and the logo. Keep the publications on the official site.
-- The [Starbase](https://github.com/john-formanek-code/starbase) and [Poker Lab](https://github.com/john-formanek-code/poker-lab) project descriptions support the engineering counts. AI usage and footprint numbers come from historical founder estimates. Preserve them as unverified until dated usage records, pricing and environmental assumptions are available. The decorative wave encodes quantity through mark count and the last mark’s opacity. Height carries no measurement.
+- Bragging uses the founder’s last estimate across AI accounts used for venture work. API value represents equivalent cost. Energy, emissions, water and driving distance are historical extrapolations. The original conversion factors and reporting period are unknown. Retain the figures until new usage records and conversion assumptions support an update.
 - To update `Jan_Formanek_CV.pdf`, print the built CV in Chromium on A4 at 100% scale with browser headers and footers disabled. Use the canonical host for internal PDF links. Check both pages and link targets before committing.
 - Check direct and hash navigation, both themes, the mobile menu, carousel keyboard controls, gallery and PDF after changes.
 
