@@ -55,6 +55,9 @@ main:focus{outline:none}
 
 /* ventures: daoho-style carousel of live cards */
 .page-ventures{justify-content:center;padding-left:0;padding-right:0}
+.venture-brand{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin:0 20vw;font-size:12px;line-height:1.6}
+.venture-brand a{text-underline-offset:5px}
+.venture-brand>span{opacity:.7}
 .cards{list-style:none;margin:0;padding:0 20vw;display:flex;gap:12px;overflow-x:auto;scroll-padding:0 20vw;cursor:grab;scrollbar-width:none;overscroll-behavior-x:contain}
 .cards::-webkit-scrollbar{display:none}
 .cards li{flex:none;scroll-snap-align:start}
@@ -101,6 +104,7 @@ main:focus{outline:none}
   .quote{font-size:13px}
   .prose{font-size:14px}
   .page-ventures{padding-left:0;padding-right:0;justify-content:center}
+  .venture-brand{margin:0 24px}
   .cards{padding:0 24px;scroll-padding:0 24px}
   .card{width:min(84vw,560px)}
   .page-gallery{padding:104px 24px 64px;gap:36px}
