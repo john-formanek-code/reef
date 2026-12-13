@@ -185,35 +185,12 @@ html.octo-grabbing,html.octo-grabbing *{cursor:grabbing!important;user-select:no
 .record dl{margin:14px 0 0}
 .record dl div{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--rule)}
 .record dd{margin:0;text-align:right;font-weight:600}
-.nav a:not(:hover):not([aria-current]),.mhead-panel a:not([aria-current]),.kicker,.cv-d,.cv-r,.cv-sec h2,.facts li span:first-child,.cap-year,.prose .fine{opacity:.7}
+.nav a:not(:hover):not([aria-current]),.mhead-panel a:not([aria-current]),.kicker,.facts li span:first-child,.cap-year,.prose .fine{opacity:.7}
 body.calm .nav{position:absolute}
 .mhead-panel{max-height:calc(100dvh - 86px);overflow:auto}
 @media(max-width:720px){
   .school h1{font-size:14vw}
   .school p{margin:18px auto 28px}
   .record{font-size:13px}
-  .cv-item{column-gap:8px}
 }
 @media(prefers-reduced-motion:reduce){.page.in{animation:none}}
-
-@page{size:A4;margin:16mm}
-@media print{
-  html.dark,html{--fg:#191817;--bg:white}
-  body>*:not(main),.dl,.l-head .kicker{display:none!important}
-  .page[data-page="/cv"],.cv{display:block;padding:0;min-height:0;animation:none}
-  .l-head h1{font-size:30px;font-weight:600}
-  .l-sub{max-width:none;margin-bottom:26px}
-  .cv-sec{margin:0 0 16px}
-  .cv-sec:nth-child(3){break-before:page}
-  .cv-sec h2{font-size:12px;font-weight:600}
-  .cv-item{padding:9px 0;break-inside:avoid}
-  .cv,.cv-r,.cv-d,.cv-skill,.chips span,.cv-langs{font-size:12px;line-height:1.4}
-  .cv-p{max-width:none;margin-top:3px}
-  .cv-t{font-weight:600}
-  .cv-skill,.cv-langs,.cv-contact{padding:6px 0}
-  .chips span{padding:1px 5px}
-  .cv *,.l-sub{opacity:1!important}
-}
-
-@media screen{.print-site{display:none}}
-@media print{.print-site{float:right;font-size:12px;margin-top:12px}}

@@ -34,7 +34,7 @@ The router keeps the reef alive between pages. It supports browser history and o
 - The founder supplied the portfolio and public CEASE Labs program descriptions. Keep NULL, Watchdog and 404 under CEASE Labs. Its start date is unspecified. Arc Liquid’s production availability is unconfirmed. The carousel ends with an external [OFFCHAIN SUPPLY](https://offchainsupply.com/) brand link at `/ventures/#offchain-supply`. Keep it separate from the six venture profiles.
 - The [Supranthropy school](https://www.supranthropy.org/) supplies the logo. Keep the publications on the official site.
 - Bragging uses the founder’s last estimate across AI accounts used for venture work. API value represents equivalent cost. Energy, emissions, water and driving distance are historical extrapolations. The original conversion factors and reporting period are unknown. Retain the figures until new usage records and conversion assumptions support an update.
-- To update `Jan_Formanek_CV.pdf`, print the built CV in Chromium on A4 at 100% scale with browser headers and footers disabled. Use the canonical host for internal PDF links. Check both pages and link targets before committing.
+- The original `Jan_Formanek_CV.pdf` is a separate document. Preserve it as supplied.
 - Check direct and hash navigation, both themes, the mobile menu, carousel keyboard controls, gallery and PDF after changes.
 
 ## Mouse and touch
