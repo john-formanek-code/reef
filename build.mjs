@@ -64,3 +64,7 @@ for (const [section, path] of sections) {
 }
 writeFileSync("dist/sitemap.xml", '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls.join("\n") + "\n</urlset>\n");
 writeFileSync("dist/robots.txt", "User-agent: *\nAllow: /\nSitemap: " + origin + "/sitemap.xml\n");
+
+// Public IndexNow ownership file. Keep its value stable across deployments.
+const indexNowKey = "029395d7af7ce438161438795072e762";
+writeFileSync("dist/" + indexNowKey + ".txt", indexNowKey);
