@@ -5,7 +5,7 @@ const html = readFileSync("index.html", "utf8");
 const origin = new URL(html.match(/rel="canonical" href="([^"]+)"/)[1]).origin;
 const descriptions = {
   "/": html.match(/name="description" content="([^"]+)"/)[1],
-  "/ventures": JSON.parse(html.split('application/ld+json">')[1].split("</script>")[0]).worksFor.map(o => o.name).join(" · "),
+  "/ventures": JSON.parse(html.split('application/ld+json">')[1].split("</script>")[0]).affiliation.map(o => o.name).join(" · "),
   "/projects": "Selected software projects in machine learning, markets, games, cryptography and infrastructure.",
   "/writing": "Explore Supranthropy, the philosophical school founded by Jan Formánek.",
   "/gallery": "Interactive octopus studies drawn live in ASCII.",
@@ -21,7 +21,7 @@ for (const file of ["assets", "favicon.svg", "apple-touch-icon.png", "favicon-32
 }
 const sections = Array.from(html.matchAll(/<section [^>]*data-page="([^"]+)"[^>]*>[\s\S]*?<\/section>/g));
 for (const [section, path] of sections) {
-  descriptions[path] ??= section.match(/<p>(.*?)<\/p>/)[1];
+  descriptions[path] ??= section.match(/<p>(.*?)<\/p>/)[1].replace(/<[^>]+>/g, "");
 }
 const shell = html.replace(/data-page="([^"]+)"/g, (attr, key) =>
   attr + ' data-description="' + descriptions[key].replaceAll('"', "&quot;") + '"');
@@ -31,8 +31,24 @@ for (const [section, path] of sections) {
   const description = descriptions[path];
   const url = origin + (path === "/" ? "/" : path + "/");
   const page = shell
+    .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, script => {
+      if (path === "404") return "";
+      const person = JSON.parse(script.split(">")[1].split("<")[0]);
+      const page = { "@context": "https://schema.org", "@type": path === "/" ? "ProfilePage" : "WebPage",
+        "@id": url + "#page", url, name: title, author: person };
+      if (path === "/") page.mainEntity = { "@id": person["@id"] };
+      if (path === "/writing") page.about = {
+        "@type": "CreativeWork", name: "The Supranthropic Manifesto",
+        url: "https://www.supranthropy.org/corpus/the-supranthropic-manifesto", author: { "@id": person["@id"] }
+      };
+      return '<script type="application/ld+json">' + JSON.stringify(page).replaceAll("<", "\\u003c") + "</script>";
+    })
     .replace(/(<section [^>]*data-page="([^"]+)"[^>]*?)(?: hidden)?>/g,
       (_, tag, route) => tag + (route === path ? ">" : " hidden>"))
+    // Keep inactive routes inert until the client router starts.
+    .replace(/<section [^>]*data-page="[^"]+"[^>]* hidden>[\s\S]*?<\/section>/g,
+      section => '<template data-route-content>' + section + '</template>')
+    .replace('property="og:type" content="profile"', path === "/" ? 'property="og:type" content="profile"' : 'property="og:type" content="website"')
     .replace(/<title>.*?<\/title>/, "<title>" + title + "</title>")
     .replace(/((?:og|twitter):title" content=")[^"]+/g, "$1" + title)
     .replace(/((?:name|property)="(?:og:|twitter:)?description" content=")[^"]+/g, (_, prefix) => prefix + description)

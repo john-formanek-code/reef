@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Jan Formánek</title>
-<meta name="description" content="Jan Formánek, founder and systems engineer from Czechia. Lawie Labs, Noesea, Corthex Capital, Eraivo, Arc Liquid and CEASE Labs.">
+<meta name="description" content="Jan Formánek, founder and systems engineer from Czechia. Lawie Labs, Noesea, Corthex Capital, Eraivo, Arc Liquid, CEASE Labs and OFFCHAIN SUPPLY.">
 <meta name="author" content="Jan Formánek">
 <meta name="theme-color" content="#1a1917">
 <link rel="canonical" href="https://www.ycfounder.dev/">
 <meta property="og:url" content="https://www.ycfounder.dev/">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Jan Formánek">
-<meta property="og:description" content="Jan Formánek, founder and systems engineer from Czechia. Lawie Labs, Noesea, Corthex Capital, Eraivo, Arc Liquid and CEASE Labs.">
+<meta property="og:description" content="Jan Formánek, founder and systems engineer from Czechia. Lawie Labs, Noesea, Corthex Capital, Eraivo, Arc Liquid, CEASE Labs and OFFCHAIN SUPPLY.">
 <meta property="og:image" content="https://www.ycfounder.dev/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Jan Formánek, with ASCII octopuses">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Jan Formánek">
-<meta name="twitter:description" content="Jan Formánek, founder and systems engineer from Czechia. Lawie Labs, Noesea, Corthex Capital, Eraivo, Arc Liquid and CEASE Labs.">
+<meta name="twitter:description" content="Jan Formánek, founder and systems engineer from Czechia. Lawie Labs, Noesea, Corthex Capital, Eraivo, Arc Liquid, CEASE Labs and OFFCHAIN SUPPLY.">
 <meta name="twitter:image" content="https://www.ycfounder.dev/og.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
@@ -31,50 +31,87 @@
  "@context": "https://schema.org",
  "@type": "Person",
  "name": "Jan Formánek",
- "jobTitle": "Founder & CEO",
+ "jobTitle": "Founder and systems engineer",
  "address": {
   "@type": "PostalAddress",
   "addressCountry": "CZ"
  },
  "email": "mailto:ceo@lawielabs.com",
- "worksFor": [
-  {
-   "@type": "Organization",
-   "name": "Lawie Labs",
-   "url": "https://lawielabs.com/en"
-  },
-  {
-   "@type": "Organization",
-   "name": "Noesea",
-   "url": "https://noesea.com/"
-  },
-  {
-   "@type": "Organization",
-   "name": "Corthex Capital",
-   "url": "https://corthexcapital.com"
-  },
-  {
-   "@type": "Organization",
-   "name": "Eraivo",
-   "url": "https://www.eraivo.com/"
-  },
-  {
-   "@type": "Organization",
-   "name": "Arc Liquid",
-   "url": "https://arcliquid.xyz/"
-  },
-  {
-   "@type": "Organization",
-   "name": "CEASE Labs",
-   "url": "https://ceaselabs.com/"
-  }
- ],
  "sameAs": [
   "https://www.linkedin.com/in/formanekfounder",
   "https://github.com/john-formanek-code",
   "https://x.com/0xjohnfx"
  ],
- "url": "https://www.ycfounder.dev/"
+ "url": "https://www.ycfounder.dev/",
+ "@id": "https://www.ycfounder.dev/#person",
+ "affiliation": [
+  {
+   "@type": "Organization",
+   "name": "Lawie Labs",
+   "url": "https://lawielabs.com/en",
+   "founder": {
+    "@id": "https://www.ycfounder.dev/#person"
+   }
+  },
+  {
+   "@type": "Organization",
+   "name": "Noesea",
+   "url": "https://noesea.com/",
+   "founder": {
+    "@id": "https://www.ycfounder.dev/#person"
+   }
+  },
+  {
+   "@type": "Organization",
+   "name": "Corthex Capital",
+   "url": "https://www.corthexcapital.com",
+   "founder": {
+    "@id": "https://www.ycfounder.dev/#person"
+   }
+  },
+  {
+   "@type": "Organization",
+   "name": "Eraivo",
+   "url": "https://www.eraivo.com/",
+   "founder": {
+    "@id": "https://www.ycfounder.dev/#person"
+   }
+  },
+  {
+   "@type": "Project",
+   "name": "Arc Liquid",
+   "url": "https://www.arcliquid.xyz/",
+   "founder": {
+    "@id": "https://www.ycfounder.dev/#person"
+   },
+   "@id": "https://www.arcliquid.xyz/#organization"
+  },
+  {
+   "@type": "Organization",
+   "name": "CEASE Labs",
+   "url": "https://www.ceaselabs.com/",
+   "founder": {
+    "@id": "https://www.ycfounder.dev/#person"
+   },
+   "@id": "https://www.ceaselabs.com/#organization"
+  },
+  {
+   "name": "OFFCHAIN SUPPLY",
+   "url": "https://www.offchainsupply.com/",
+   "@type": "Project",
+   "founder": {
+    "@id": "https://www.ycfounder.dev/#person"
+   },
+   "@id": "https://www.offchainsupply.com/#organization"
+  }
+ ],
+ "subjectOf": {
+  "@type": "ProfilePage",
+  "url": "https://www.ycfounder.dev/",
+  "mainEntity": {
+   "@id": "https://www.ycfounder.dev/#person"
+  }
+ }
 }
 </script>
 </head>
@@ -116,7 +153,7 @@
   <div class="prose" data-avoid>
     <h1>Ahoj, I'm Jan.</h1>
     <p>I'm a founder and systems engineer from Czechia. I work on evidence, markets and privacy.</p>
-    <p>I founded <a href="/ventures/lawie/">Lawie Labs</a>, <a href="/ventures/noesea/">Noesea</a>, <a href="/ventures/corthex/">Corthex Capital</a>, <a href="/ventures/eraivo/">Eraivo</a>, <a href="/ventures/arc-liquid/">Arc Liquid</a> and <a href="/ventures/cease-labs/">CEASE Labs</a>.</p>
+    <p>I founded <a href="/ventures/lawie/">Lawie Labs</a>, <a href="/ventures/noesea/">Noesea</a>, <a href="/ventures/corthex/">Corthex Capital</a>, <a href="/ventures/eraivo/">Eraivo</a>, <a href="/ventures/arc-liquid/">Arc Liquid</a>, <a href="/ventures/cease-labs/">CEASE Labs</a> and <a href="https://www.offchainsupply.com/">OFFCHAIN SUPPLY</a>.</p>
     <p class="links"><a href="https://www.linkedin.com/in/formanekfounder" rel="me noopener">linkedin</a> / <a href="https://github.com/john-formanek-code" rel="me noopener">github</a> / <a href="https://x.com/0xjohnfx" rel="me noopener">x</a> / <a href="mailto:ceo@lawielabs.com">email</a></p>
   </div>
 </section>
@@ -132,11 +169,11 @@
     <li><a class="card" href="/ventures/noesea/">
       <span class="card-art"><canvas class="mini" data-skin="teal" data-noclick role="img" aria-label="Noesea: one live ASCII octopus"></canvas><span class="mark">noesea</span></span>
       <span class="cap"><span class="cap-name">Noesea</span><span class="cap-year">Jan 2026</span></span>
-      <span class="cap-tag">Proof infrastructure for digital claims.</span>
+      <span class="cap-tag">Credibility settlement for digital claims.</span>
     </a></li>
     <li><a class="card" href="/ventures/corthex/">
       <span class="card-art"><canvas class="mini" data-skin="steel" data-noclick role="img" aria-label="Corthex Capital: one live ASCII octopus"></canvas><span class="mark">corthex</span></span>
-      <span class="cap"><span class="cap-name">Corthex Capital</span><span class="cap-year">Apr 2025</span></span>
+      <span class="cap"><span class="cap-name">Corthex Capital</span><span class="cap-year"></span></span>
       <span class="cap-tag">Research into liquidity in digital markets.</span>
     </a></li>
     <li><a class="card" href="/ventures/eraivo/">
@@ -154,7 +191,7 @@
       <span class="cap"><span class="cap-name">CEASE Labs</span><span class="cap-year"></span></span>
       <span class="cap-tag">Frontier research in privacy and protection.</span>
     </a></li>
-    <li id="offchain-supply"><a class="card" href="https://offchainsupply.com/">
+    <li id="offchain-supply"><a class="card" href="https://www.offchainsupply.com/">
       <span class="card-art"><canvas class="mini" data-skin="orange" data-noclick aria-hidden="true"></canvas><span class="mark">offchain supply ↗</span></span>
       <span class="cap"><span class="cap-name">OFFCHAIN SUPPLY</span><span class="cap-year">brand</span></span>
       <span class="cap-tag">Technology commercialization · offchainsupply.com ↗</span>
@@ -170,10 +207,10 @@
     <p>Lawie Labs builds legal and civic intelligence systems. My work connects changes in company ownership and regulation to the evidence behind each decision.</p>
     <ul class="facts">
       <li><span>b2b/b2g</span><span>Hybrid Threat Defense: OSINT/FIMI, procurement and ownership networks turned into temporal campaign maps and reviewable assessments</span></li>
-      <li><span>b2c</span><span>Talos by Lawie Labs: citizen-submitted evidence, incident mapping, independently reviewed public findings, walled off from restricted intel</span></li>
+      <li><span>b2c</span><span>Talos by Lawie Labs explores how to review civic evidence and map incidents. Public release remains gated.</span></li>
       <li><span>b2b</span><span>Legal-entity digital twins: effective-dated ownership, statutory obligations, scenario analysis of regulatory change</span></li>
     </ul>
-    <p class="links"><a href="https://lawielabs.com/en" rel="noopener">lawielabs.com</a> / <a href="/ventures/">ventures</a></p>
+    <p class="links"><a href="https://lawielabs.com/en" rel="noopener">lawielabs.com</a> / <a href="https://lawielabs.com/en/research">research</a> / <a href="/ventures/">ventures</a></p>
   </div>
 </section>
 
@@ -188,7 +225,7 @@
       <li><span>consensus</span><span>bonded jurors, commit-reveal voting, multi-round disputes, collusion resistance, stake-based incentives</span></li>
       <li><span>constitution</span><span>hard limits on governance powers, append-only corrections, independently replayable decisions</span></li>
     </ul>
-    <p class="links"><a href="https://noesea.com/" rel="noopener">noesea.com</a> / <a href="/ventures/">ventures</a></p>
+    <p class="links"><a href="https://noesea.com/" rel="noopener">noesea.com</a> / <a href="https://noesea.com/library/">publications</a> / <a href="/ventures/">ventures</a></p>
   </div>
 </section>
 
@@ -206,7 +243,7 @@
 <section class="page" data-page="/ventures/corthex" data-skin="steel" hidden>
   <blockquote class="quote" data-avoid><span class="tw" data-lines="research first.|risk frames every decision."></span><span class="caret" aria-hidden="true"></span></blockquote>
   <div class="prose" data-avoid>
-    <p class="kicker">founder &amp; ceo · since apr 2025</p>
+    <p class="kicker">founder &amp; ceo · market research</p>
     <h1>Corthex Capital</h1>
     <p>At Corthex Capital I study how fragmented liquidity changes the cost of trading across decentralized exchanges.</p>
     <ul class="facts">
@@ -215,7 +252,7 @@
       <li><span>discipline</span><span>point-in-time validation, execution-cost modeling, independent risk controls</span></li>
     </ul>
     <p class="fine">Corthex Capital makes no performance claims and does not promise returns.</p>
-    <p class="links"><a href="https://corthexcapital.com" rel="noopener">corthexcapital.com</a> / <a href="/ventures/">ventures</a></p>
+    <p class="links"><a href="https://www.corthexcapital.com" rel="noopener">corthexcapital.com</a> / <a href="https://www.corthexcapital.com/research">studies</a> / <a href="/ventures/">ventures</a></p>
   </div>
 </section>
 
@@ -226,8 +263,8 @@
     <h1>Arc Liquid</h1>
     <p>Arc Liquid is a Bitcoin price-touch market. The question is whether the BTC mark price will reach a chosen band before time runs out.</p>
     <p>I'm working on the paper trading experience and on making the path from a quote to its outcome reviewable.</p>
-    <p class="fine">In development · production availability unconfirmed</p>
-    <p class="links"><a href="https://arcliquid.xyz/">arcliquid.xyz</a> / <a href="/ventures/">ventures</a></p>
+    <p class="fine">In development · educational preview only</p>
+    <p class="links"><a href="https://www.arcliquid.xyz/">arcliquid.xyz</a> / <a href="https://www.arcliquid.xyz/research">drafts</a> / <a href="/ventures/">ventures</a></p>
   </div>
 </section>
 
@@ -242,8 +279,8 @@
       <li><span>Watchdog</span><span>Adaptive physical protection research</span></li>
       <li><span>404</span><span>Optical and textile privacy research</span></li>
     </ul>
-    <p>CEASE World explores the philosophy behind that mission.</p>
-    <p class="links"><a href="https://ceaselabs.com/">ceaselabs.com</a> / <a href="/ventures/">ventures</a></p>
+    <p><a href="https://www.cease.world/">The CEASE Manifesto</a> explores the philosophy behind that mission.</p>
+    <p class="links"><a href="https://www.ceaselabs.com/">ceaselabs.com</a> / <a href="/ventures/">ventures</a></p>
   </div>
 </section>
 
@@ -365,6 +402,7 @@
     <img src="/assets/supranthropy.svg" alt="" width="160" height="160">
     <h1>Supranthropy</h1>
     <p>I founded this philosophical school to explore what we can make of ourselves when a machine can rival our work and judgment.</p>
+    <p>Read <a href="https://www.supranthropy.org/corpus/the-supranthropic-manifesto">The Supranthropic Manifesto</a> and the publication credits for each work in the <a href="https://www.supranthropy.org/corpus">corpus</a>.</p>
     <a href="https://www.supranthropy.org/">Visit supranthropy.org <span aria-hidden="true">↗</span></a>
   </article>
 </section>
@@ -434,7 +472,7 @@
     <section class="cv-sec"><h2>Experience</h2>
       <div class="cv-item"><span class="cv-t"><a href="/ventures/lawie/">Lawie Labs</a></span><span class="cv-d">Nov 2025 – now</span><span class="cv-r">Founder &amp; CEO</span><span class="cv-p">Hybrid threat defense, civic intelligence and legal-entity digital twins.</span></div>
       <div class="cv-item"><span class="cv-t"><a href="/ventures/noesea/">Noesea</a></span><span class="cv-d">Jan 2026 – now</span><span class="cv-r">Founder &amp; Protocol Architect</span><span class="cv-p">Dispute protocol: bonded jurors, commit-reveal voting, replayable decisions.</span></div>
-      <div class="cv-item"><span class="cv-t"><a href="/ventures/corthex/">Corthex Capital</a></span><span class="cv-d">Apr 2025 – now</span><span class="cv-r">Founder &amp; CEO</span><span class="cv-p">Rust/Python DEX research with point-in-time validation and independent risk controls.</span></div>
+      <div class="cv-item"><span class="cv-t"><a href="/ventures/corthex/">Corthex Capital</a></span><span class="cv-d">Current</span><span class="cv-r">Founder &amp; CEO</span><span class="cv-p">Rust/Python DEX research with point-in-time validation and independent risk controls.</span></div>
       <div class="cv-item"><span class="cv-t"><a href="/ventures/eraivo/">Eraivo</a></span><span class="cv-d">Mar 2025 – now</span><span class="cv-r">Founder &amp; CEO</span><span class="cv-p">Policy-gated treasury and multi-wallet execution for autonomous software.</span></div>
       <div class="cv-item"><span class="cv-t"><a href="https://x.com/0xjohnfx">johnFX</a></span><span class="cv-d">ongoing</span><span class="cv-r">Independent Trader</span><span class="cv-p">Crypto derivatives and macro: volume profile, CVD, funding, open interest. Scenarios published with invalidation levels.</span></div>
     </section>
@@ -478,7 +516,7 @@
 </section>
 </main>
 
-<noscript><p class="nojs">Jan Formánek, founder from Czechia: Lawie Labs, Noesea, Corthex Capital, Eraivo, Arc Liquid and CEASE Labs. <a href="https://www.linkedin.com/in/formanekfounder">linkedin</a> · <a href="mailto:ceo@lawielabs.com">email</a></p></noscript>
+<noscript><p class="nojs">Jan Formánek, founder from Czechia: Lawie Labs, Noesea, Corthex Capital, Eraivo, Arc Liquid, CEASE Labs and OFFCHAIN SUPPLY. <a href="https://www.linkedin.com/in/formanekfounder">linkedin</a> · <a href="mailto:ceo@lawielabs.com">email</a></p></noscript>
 <script src="/assets/reef.js"></script>
 <script src="/assets/app.js"></script>
 </body>

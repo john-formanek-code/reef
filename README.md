@@ -15,7 +15,7 @@ Open http://127.0.0.1:8000/. Rebuild after edits. Use a fresh output directory w
 
 ## Editing the site
 
-Keep the page sections in `index.html`. The build preselects each section for direct visits, writes titles, descriptions, canonical and social tags, and generates the sitemap, robots file and 404 document. A detail page uses its first plain paragraph as its description. Keep the Person data, homepage links, venture carousel and CV aligned. Add future approved external material to the relevant venture’s links when available.
+Keep the page sections in `index.html`. The build renders one active section for direct visits, stores other sections in inert templates for client navigation, writes titles, descriptions, canonical and social tags, and generates the sitemap, robots file and 404 document. A detail page uses its first plain paragraph as its description. Keep the Person data, homepage links, venture carousel and CV aligned. Add future approved external material to the relevant venture’s links when available.
 
 The router keeps the reef alive between pages. It supports browser history and old hashes such as `#/writing`, `#/about` and `#/ventures/lawie`. Legacy project and venture links to Arc Liquid are handled in `assets/app.js` and `vercel.json`. Direct routes use trailing slashes.
 
@@ -31,7 +31,7 @@ The router keeps the reef alive between pages. It supports browser history and o
 
 ## Sources and review
 
-- The founder supplied the portfolio and public CEASE Labs program descriptions. Keep NULL, Watchdog and 404 under CEASE Labs. Its start date is unspecified. Arc Liquid’s production availability is unconfirmed. The carousel ends with an external [OFFCHAIN SUPPLY](https://offchainsupply.com/) brand link at `/ventures/#offchain-supply`. Keep it separate from the six venture profiles.
+- The founder supplied the portfolio and public CEASE Labs program descriptions. Keep NULL, Watchdog and 404 under CEASE Labs. Its start date is unspecified. Arc Liquid is an educational preview. The carousel ends with an external [OFFCHAIN SUPPLY](https://www.offchainsupply.com/) brand link at `/ventures/#offchain-supply`. Keep it separate from the six venture profiles.
 - The [Supranthropy school](https://www.supranthropy.org/) supplies the logo. Keep the publications on the official site.
 - Bragging uses the founder’s last estimate across AI accounts used for venture work. API value represents equivalent cost. Energy, emissions, water and driving distance are historical extrapolations. The original conversion factors and reporting period are unknown. Retain the figures until new usage records and conversion assumptions support an update.
 - The original `Jan_Formanek_CV.pdf` is a separate document. Preserve it as supplied.

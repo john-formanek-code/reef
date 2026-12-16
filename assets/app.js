@@ -1,5 +1,8 @@
 (function () {
   "use strict";
+  for (const template of document.querySelectorAll("template[data-route-content]")) {
+    template.replaceWith(template.content);
+  }
   const root = document.documentElement;
   const MOON = '<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M233.5 137.9a12 12 0 0 0-12.3-3A84 84 0 0 1 121.1 34.8a12 12 0 0 0-15.3-15.3A108 108 0 1 0 236.5 150.2a12 12 0 0 0-3-12.3ZM128 212A84 84 0 0 1 89.6 53.3 108.2 108.2 0 0 0 202.7 166.4 84.4 84.4 0 0 1 128 212Z"/></svg>';
   const SUN = '<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M116 32V16a12 12 0 0 1 24 0v16a12 12 0 0 1-24 0Zm80 96a68 68 0 1 1-68-68 68.08 68.08 0 0 1 68 68Zm-24 0a44 44 0 1 0-44 44 44.05 44.05 0 0 0 44-44ZM58.5 75.5a12 12 0 0 0 17-17l-12-12a12 12 0 0 0-17 17Zm0 105-12 12a12 12 0 0 0 17 17l12-12a12 12 0 1 0-17-17ZM192 80a12 12 0 0 0 8.5-3.5l12-12a12 12 0 0 0-17-17l-12 12A12 12 0 0 0 192 80Zm8.5 100.5a12 12 0 0 0-17 17l12 12a12 12 0 0 0 17-17ZM44 128a12 12 0 0 0-12-12H16a12 12 0 0 0 0 24h16a12 12 0 0 0 12-12Zm84 84a12 12 0 0 0-12 12v16a12 12 0 0 0 24 0v-16a12 12 0 0 0-12-12Zm112-96h-16a12 12 0 0 0 0 24h16a12 12 0 0 0 0-24Z"/></svg>';
@@ -25,7 +28,17 @@
   // mobile menu
   const mh = document.querySelector(".mhead"), mb = document.querySelector(".mhead-menu");
   mb.addEventListener("click", () => { mh.classList.toggle("open"); mb.setAttribute("aria-expanded", mh.classList.contains("open")); });
-  mh.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => mh.classList.remove("open")));
+  function closeMenu() {
+    mh.classList.remove("open");
+    mb.setAttribute("aria-expanded", "false");
+  }
+  mh.querySelectorAll("a").forEach((a) => a.addEventListener("click", closeMenu));
+  mh.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && mh.classList.contains("open")) {
+      closeMenu();
+      mb.focus();
+    }
+  });
 
 
   // counter
@@ -107,6 +120,26 @@
     for (const tag of document.querySelectorAll('link[rel="canonical"],meta[property="og:url"]')) {
       const field = tag.tagName === "LINK" ? "href" : "content";
       tag[field] = new URL(canonical, tag[field]).href;
+    }
+    const type = document.querySelector('meta[property="og:type"]');
+    if (type) type.content = path === "/" ? "profile" : "website";
+    const schema = document.querySelector('script[type="application/ld+json"]');
+    if (schema) {
+      const record = JSON.parse(schema.textContent);
+      if (record.author) {
+        record["@type"] = path === "/" ? "ProfilePage" : "WebPage";
+        record.url = new URL(canonical, record.url).href;
+        record["@id"] = record.url + "#page";
+        record.name = document.title;
+        delete record.mainEntity;
+        delete record.about;
+        if (path === "/") record.mainEntity = { "@id": record.author["@id"] };
+        if (path === "/writing") record.about = {
+          "@type": "CreativeWork", name: "The Supranthropic Manifesto",
+          url: "https://www.supranthropy.org/corpus/the-supranthropic-manifesto", author: { "@id": record.author["@id"] }
+        };
+        schema.textContent = JSON.stringify(record);
+      }
     }
     wakeMinis(page);
     const tw = page.querySelector(".tw");
