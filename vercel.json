@@ -1,4 +1,9 @@
 {
+  "git": {
+    "deploymentEnabled": {
+      "branding/public-20261218": false
+    }
+  },
   "buildCommand": "node build.mjs",
   "outputDirectory": "dist",
   "trailingSlash": true,
