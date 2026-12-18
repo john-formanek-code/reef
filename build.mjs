@@ -19,17 +19,40 @@ mkdirSync("dist", { recursive: true });
 for (const file of ["assets", "favicon.svg", "apple-touch-icon.png", "favicon-32.png", "og.png", "Jan_Formanek_CV.pdf"]) {
   cpSync(file, "dist/" + file, { recursive: true });
 }
-const sections = Array.from(html.matchAll(/<section [^>]*data-page="([^"]+)"[^>]*>[\s\S]*?<\/section>/g));
-for (const [section, path] of sections) {
+// Pair section tags so nested sections (such as the CV entries) stay inside their page.
+const sections = [];
+const openings = [];
+for (const tag of html.matchAll(/<\/?section\b[^>]*>/g)) {
+  if (!tag[0].startsWith("</")) {
+    openings.push(tag);
+    continue;
+  }
+  const opening = openings.pop();
+  if (!opening) throw new Error("Unmatched </section> in index.html");
+  const route = opening[0].match(/\bdata-page="([^"]+)"/);
+  if (!route) continue;
+  const path = route[1];
+  const section = html.slice(opening.index, tag.index + tag[0].length);
   descriptions[path] ??= section.match(/<p>(.*?)<\/p>/)[1].replace(/<[^>]+>/g, "");
+  const attrs = opening[0].replace(/(?: hidden)?>$/, "")
+    .replace(route[0], attr => attr + ' data-description="' + descriptions[path].replaceAll('"', "&quot;") + '"');
+  const content = section.slice(opening[0].length);
+  sections.push({
+    path, section,
+    active: attrs + ">" + content,
+    inactive: '<template data-route-content>' + attrs + ' hidden>' + content + '</template>'
+  });
 }
-const shell = html.replace(/data-page="([^"]+)"/g, (attr, key) =>
-  attr + ' data-description="' + descriptions[key].replaceAll('"', "&quot;") + '"');
-for (const [section, path] of sections) {
+if (openings.length) throw new Error("Unclosed <section> in index.html");
+for (const { section, path } of sections) {
   const name = titles[path] ?? section.match(/<h1[^>]*>(.*?)<\/h1>/)[1];
   const title = name ? name + " · Jan Formánek" : "Jan Formánek";
   const description = descriptions[path];
   const url = origin + (path === "/" ? "/" : path + "/");
+  let shell = html;
+  for (const route of sections) {
+    shell = shell.replace(route.section, () => route.path === path ? route.active : route.inactive);
+  }
   const page = shell
     .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, script => {
       if (path === "404") return "";
@@ -43,11 +66,6 @@ for (const [section, path] of sections) {
       };
       return '<script type="application/ld+json">' + JSON.stringify(page).replaceAll("<", "\\u003c") + "</script>";
     })
-    .replace(/(<section [^>]*data-page="([^"]+)"[^>]*?)(?: hidden)?>/g,
-      (_, tag, route) => tag + (route === path ? ">" : " hidden>"))
-    // Keep inactive routes inert until the client router starts.
-    .replace(/<section [^>]*data-page="[^"]+"[^>]* hidden>[\s\S]*?<\/section>/g,
-      section => '<template data-route-content>' + section + '</template>')
     .replace('property="og:type" content="profile"', path === "/" ? 'property="og:type" content="profile"' : 'property="og:type" content="website"')
     .replace(/<title>.*?<\/title>/, "<title>" + title + "</title>")
     .replace(/((?:og|twitter):title" content=")[^"]+/g, "$1" + title)
